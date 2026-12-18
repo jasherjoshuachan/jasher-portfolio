@@ -16,10 +16,10 @@ export const person = {
 };
 
 export type Service = {
-  title: string;
-  description: string;
-  highlights: string[];
-  iconName: string;
+  readonly title: string;
+  readonly description: string;
+  readonly highlights: readonly string[];
+  readonly iconName: string;
 };
 
 export const services: Service[] = [
@@ -47,14 +47,14 @@ export const services: Service[] = [
 ];
 
 export type CaseStudy = {
-  client: string;
-  industry: string;
-  scope: string;
-  description: string;
-  outcomes: string[];
-  tags: string[];
-  stack?: string;
-  githubUrl?: string;
+  readonly client: string;
+  readonly industry: string;
+  readonly scope: string;
+  readonly description: string;
+  readonly outcomes: readonly string[];
+  readonly tags: readonly string[];
+  readonly stack?: string;
+  readonly githubUrl?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -128,8 +128,8 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export type SkillGroup = {
-  category: string;
-  skills: string[];
+  readonly category: string;
+  readonly skills: readonly string[];
 };
 
 export const skillGroups: SkillGroup[] = [
@@ -160,12 +160,12 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export type TimelineItem = {
-  period: string;
-  role: string;
-  company: string;
-  location: string;
-  type: "current" | "business" | "corporate" | "early";
-  description: string;
+  readonly period: string;
+  readonly role: string;
+  readonly company: string;
+  readonly location: string;
+  readonly type: "current" | "business" | "corporate" | "early";
+  readonly description: string;
 };
 
 export const timeline: TimelineItem[] = [
@@ -273,9 +273,9 @@ export const credentials = [
 ];
 
 export type Reference = {
-  name: string;
-  role: string;
-  company: string;
+  readonly name: string;
+  readonly role: string;
+  readonly company: string;
 };
 
 export const references: Reference[] = [
