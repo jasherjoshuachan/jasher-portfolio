@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { GoogleTagManager } from "@next/third-parties/google";
-import { Space_Grotesk, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -9,16 +9,22 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-const spaceGrotesk = Space_Grotesk({
+// Fonts ship with the repo (Fontsource 5.3.1, latin, variable weight; licences in ./fonts) so a build never
+// fetches fonts.googleapis.com. The Bulig worker builds with no route to Google.
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk-latin-wght-normal.woff2",
   variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "300 700",
+  display: "swap",
+  fallback: ["Arial"],
 });
 
-const dmSans = DM_Sans({
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin-wght-normal.woff2",
   variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "100 1000",
+  display: "swap",
+  fallback: ["Arial"],
 });
 
 export const metadata: Metadata = {
