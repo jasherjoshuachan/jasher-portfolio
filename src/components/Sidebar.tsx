@@ -236,6 +236,7 @@ export default function Sidebar() {
               <motion.li key={item} variants={navItemVariants}>
                 <a
                   href={`#${item.toLowerCase()}`}
+                  aria-current={isActive ? "true" : undefined}
                   className={`group flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all duration-200 ${
                     isActive
                       ? "text-ink-text bg-white/12"
