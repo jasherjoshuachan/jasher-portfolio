@@ -40,6 +40,7 @@ export default function MobileNav() {
 
   return (
     <nav
+      aria-label="Sections"
       className="fixed bottom-0 inset-x-0 z-50 md:hidden"
       style={{
         background: "oklch(13% 0.022 254 / 0.95)",
@@ -55,6 +56,7 @@ export default function MobileNav() {
             <a
               key={label}
               href={href}
+              aria-current={isActive ? "true" : undefined}
               className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-all duration-200 ${
                 isActive
                   ? "text-accent"
