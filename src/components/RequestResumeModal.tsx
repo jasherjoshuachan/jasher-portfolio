@@ -90,6 +90,7 @@ export default function RequestResumeModal({ onClose }: { onClose: () => void })
             </div>
             <button
               onClick={onClose}
+              aria-label="Close"
               className="w-7 h-7 rounded-lg flex items-center justify-center text-ink-muted hover:text-ink-text hover:bg-white/8 transition-colors"
             >
               <X className="w-4 h-4" />
