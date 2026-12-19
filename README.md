@@ -68,6 +68,25 @@ Environment variables for the Playwright scripts:
 - `PLAYWRIGHT_CHANNEL`: use an installed browser channel (e.g. `chrome`) instead of the Playwright Chromium.
 - `VISUAL_BASELINE_APPROVAL_ID`: any non-empty value; turns on the visual spec.
 
+## Tests
+
+Tests use Playwright. One-time setup before running any of them:
+
+```bash
+npx playwright install chromium
+```
+
+Each `test:*` script:
+
+| Command | What it does |
+|---|---|
+| `npm run test:a11y` | Axe accessibility scan of the home page (`tests/a11y.spec.ts`) |
+| `npm run test:robots` | Checks `/robots.txt` allows crawlers and points to the sitemap (`tests/robots.spec.ts`) |
+| `npm run test:visual` | Compares a full-page screenshot against the approved baseline (`tests/visual.spec.ts`) |
+| `npm run test:visual:approve` | Same spec with `--update-snapshots`, writing a new baseline |
+
+The visual test is **skipped unless `VISUAL_BASELINE_APPROVAL_ID` is set** — see the Scripts table above for details.
+
 ## OG image regeneration
 
 Run `npm run generate:og` after changing the headshot, headline, or palette. After redeploy, **force LinkedIn to re-cache** by inspecting the URL at [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/inspect/) — otherwise previews will stay stale for 24–48 hours.
