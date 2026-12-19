@@ -9,6 +9,7 @@ import AxeBuilder from "@axe-core/playwright";
 test("404 page shows a not-found message and a link home", async ({ page }) => {
   await page.goto("/404.html", { waitUntil: "networkidle" });
 
+  await expect(page).toHaveTitle("Page not found");
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
 
   const homeLink = page.getByRole("link", { name: "Back to home" });
