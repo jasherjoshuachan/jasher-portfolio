@@ -10,3 +10,12 @@ test("home page has no serious automated accessibility violations", async ({ pag
 
   expect(scan.violations, JSON.stringify(scan.violations, null, 2)).toEqual([]);
 });
+
+test("active sidebar nav link is marked with aria-current", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.waitForTimeout(1200);
+
+  const current = page.locator('nav a[aria-current="true"]');
+  await expect(current).toHaveCount(1);
+  await expect(current).toContainText("About");
+});
