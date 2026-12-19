@@ -5,13 +5,13 @@ async function scrollToTopButton(page: import("@playwright/test").Page) {
     const original = window.scrollTo.bind(window);
     (window as unknown as { __lastScrollBehavior?: string }).__lastScrollBehavior =
       undefined;
-    window.scrollTo = ((...args: Parameters<typeof window.scrollTo>) => {
+    window.scrollTo = ((...args: unknown[]) => {
       const options = args[0];
       if (typeof options === "object" && options !== null) {
         (window as unknown as { __lastScrollBehavior?: string }).__lastScrollBehavior =
-          options.behavior;
+          (options as ScrollToOptions).behavior;
       }
-      return original(...(args as [ScrollToOptions]));
+      return (original as (...args: unknown[]) => void)(...args);
     }) as typeof window.scrollTo;
   });
 
