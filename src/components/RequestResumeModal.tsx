@@ -78,6 +78,9 @@ export default function RequestResumeModal({ onClose }: { onClose: () => void })
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="resume-modal-title"
           initial={{ opacity: 0, scale: 0.94, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -92,7 +95,7 @@ export default function RequestResumeModal({ onClose }: { onClose: () => void })
                 <FileText className="w-3.5 h-3.5 text-accent" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-ink-text">Request Resume</p>
+                <p id="resume-modal-title" className="text-sm font-semibold text-ink-text">Request Resume</p>
                 <p className="text-[10px] text-ink-muted">Sent directly to your inbox</p>
               </div>
             </div>
