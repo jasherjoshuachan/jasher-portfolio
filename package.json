@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "generate:og": "node scripts/generate-og.js",
+    "test": "playwright test",
     "test:a11y": "playwright test tests/a11y.spec.ts",
     "test:robots": "playwright test tests/robots.spec.ts",
     "test:visual": "playwright test tests/visual.spec.ts",
