@@ -23,6 +23,11 @@ export default function SectionPill() {
     <>
       {/* Reading progress bar */}
       <div
+        role="progressbar"
+        aria-label="Reading progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(progress)}
         className="fixed top-0 inset-x-0 z-50 md:hidden"
         style={{ height: "3px", background: "oklch(50% 0.22 258 / 0.15)" }}
       >
