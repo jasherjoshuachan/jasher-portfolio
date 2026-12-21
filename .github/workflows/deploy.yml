@@ -1,0 +1,48 @@
+name: Deploy
+
+# Every push to main goes live on Cloudflare Pages. The job runs in the
+# Production environment, so GitHub records a deployment for the commit and
+# marks it success or failure. Bulig's Eyes read that record after a merge.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build & deploy to Cloudflare Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: Production
+      url: https://jasherchan.truehubsolutions.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: |
+          test -n "$NEXT_PUBLIC_N8N_RESUME_WEBHOOK" || { echo "repo variable NEXT_PUBLIC_N8N_RESUME_WEBHOOK is not set"; exit 1; }
+          npm run build
+        env:
+          NEXT_PUBLIC_N8N_RESUME_WEBHOOK: ${{ vars.NEXT_PUBLIC_N8N_RESUME_WEBHOOK }}
+
+      - name: Deploy
+        run: npx --yes wrangler@4 pages deploy out --project-name=jasher-portfolio --branch=main --commit-hash="$GITHUB_SHA"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

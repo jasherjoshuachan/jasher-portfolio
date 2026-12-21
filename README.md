@@ -23,15 +23,20 @@ npm run dev                         # http://localhost:3000
 
 ```bash
 npm run build                       # produces ./out (static export)
-
-# Deploy to Cloudflare Pages (requires CLOUDFLARE_API_TOKEN env var):
-npx wrangler pages deploy out --project-name=jasher-portfolio
 ```
 
-The deploy token is **not** committed. Set it in your shell before deploying:
+Every push to `main` deploys itself: `.github/workflows/deploy.yml` builds and runs
+`wrangler pages deploy` in the `Production` environment, so GitHub records which commit is live.
+So merging a PR to `main` puts it live. It needs, in the repo's Production environment:
+
+- secret `CLOUDFLARE_API_TOKEN` (a token that can only edit Cloudflare Pages)
+- secret `CLOUDFLARE_ACCOUNT_ID`
+- variable `NEXT_PUBLIC_N8N_RESUME_WEBHOOK` (the build fails without it)
+
+To deploy by hand (rare), with the same token in your shell:
 
 ```bash
-export CLOUDFLARE_API_TOKEN=...
+npx wrangler@4 pages deploy out --project-name=jasher-portfolio --branch=main
 ```
 
 ## Project structure
