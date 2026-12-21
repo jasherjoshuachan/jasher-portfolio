@@ -41,6 +41,11 @@ jobs:
         env:
           NEXT_PUBLIC_N8N_RESUME_WEBHOOK: ${{ vars.NEXT_PUBLIC_N8N_RESUME_WEBHOOK }}
 
+      # wrangler 4.176 needs Node 22.19+; the build stays on Node 20 like CI.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Deploy
         run: npx --yes wrangler@4.176.1 pages deploy out --project-name=jasher-portfolio --branch=main --commit-hash="$GITHUB_SHA"
         env:
