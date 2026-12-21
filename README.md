@@ -43,6 +43,10 @@ npx wrangler@4 pages deploy out --project-name=jasher-portfolio --branch=main
 
 ```
 jasher-portfolio/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml          # typecheck, build, a11y tests on PRs
+│       └── deploy.yml      # deploys to Cloudflare Pages on push to main
 ├── public/                 # static assets (favicon, OG image, CV PDF, ATS docx)
 ├── scripts/
 │   ├── fonts/              # bundled fonts for OG generation
