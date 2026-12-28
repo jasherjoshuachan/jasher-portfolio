@@ -1,15 +1,18 @@
 export const person = {
   name: "Jasher Joshua A. Chan",
   firstName: "Jasher",
-  title: "AI Automation Engineer · n8n · Claude · Agent Systems",
-  tagline: "Systems that think. Agents that act. Operations that scale.",
-  bio: "AI Automation Engineer building production multi-agent systems and end-to-end workflow automation for international SMEs and AI-native agencies. I architect agent systems on Claude and OpenAI, orchestrate them through n8n and custom Python infrastructure, and ship operational platforms that replace 30+ hours of weekly manual ops with supervised automation. My edge: I'm an operator who learned to engineer the way out — a decade across hospitality operations in Singapore, multi-currency bookkeeping for international SMEs, and an AI agency I built from scratch. Certified QBO ProAdvisor and Xero Advisor — useful when your automation has to handle real money correctly. Open to senior remote roles and Founding Engineer positions at AI-native startups.",
+  title: "Director of AI",
+  subtitle: "AI Agents · Automation · Operations",
+  tagline: "AI that does the work, and shows its work.",
+  bio: "I build AI systems that do real work inside businesses, and I keep them honest once they're live. At Cyndra AI I moved from AI Automation Engineer to Director of Artificial Intelligence in six months, working across client support, lead generation, content and reporting. Before AI I kept books in Xero and QuickBooks and ran hotel front offices in Singapore. That's why my systems ask before they act, check their own results and leave a record people can follow. Open to senior remote roles in AI and automation, and to consulting work.",
   contact: {
-    phone: "+63 991 916 4468",
     email: "jasherchan@truehubsolutions.com",
-    location: "Bacolod City, Philippines",
     linkedin: "https://linkedin.com/in/jasherchan",
     github: "https://github.com/jasherjoshuachan",
+  },
+  resume: {
+    pdf: "/jasher-cv.pdf",
+    word: "/jasher-chan-resume-ats.docx",
   },
   calUrl: "https://cal.com/truehubsolutions/career-chat",
   availability: "OPEN TO WORK & CONSULTING",
@@ -26,22 +29,22 @@ export const services: Service[] = [
   {
     title: "AI Agents & Automation",
     description:
-      "Multi-agent architectures and end-to-end workflow automation. Claude / OpenAI orchestration, n8n workflows, intake pipelines on WhatsApp / Telegram / API. Production systems that replace manual ops with supervised automation.",
-    highlights: ["Multi-Agent Systems", "n8n Workflows", "LLM Orchestration", "API Integration"],
+      "Agents that work inside the tools your team already uses: email, calendar, files and chat. I set them up, train the people who use them, and stay on to fix what breaks. Anything that matters waits for a person's yes.",
+    highlights: ["AI Agents", "n8n Workflows", "Human Approval", "Client Training"],
     iconName: "Zap",
   },
   {
     title: "Custom Software & Web Apps",
     description:
-      "Internal tools, dashboards, and operational platforms built around how your business actually runs. AppSheet for rapid no-code, Next.js for production web, Cloudflare Workers for the edge — picked per use case, not per ego.",
-    highlights: ["Web Applications", "Operational Dashboards", "AppSheet · Next.js", "Edge Deployment"],
+      "Internal tools, dashboards and websites built around how the business actually runs. AppSheet when it needs to be live this week, Next.js when it needs to last.",
+    highlights: ["Web Applications", "Dashboards", "AppSheet · Next.js", "Cloudflare"],
     iconName: "Settings",
   },
   {
-    title: "AI-Augmented Bookkeeping",
+    title: "Finance & Reporting Systems",
     description:
-      "Xero and QuickBooks reconciliation, payroll, and financial reporting — augmented with LLM categorization, anomaly detection, and custom integrations. Clean books that maintain themselves.",
-    highlights: ["Xero & QuickBooks", "AI Categorization", "Custom Integrations", "Bank Reconciliation"],
+      "Xero and QuickBooks work, payroll and reporting, connected to the rest of the business. I kept the books before I automated them, so the numbers get checked properly.",
+    highlights: ["Xero & QuickBooks", "Payroll", "Weekly Reports", "Reconciliation"],
     iconName: "BookOpen",
   },
 ];
@@ -54,76 +57,134 @@ export type CaseStudy = {
   readonly outcomes: readonly string[];
   readonly tags: readonly string[];
   readonly stack?: string;
-  readonly githubUrl?: string;
+  readonly link?: { readonly href: string; readonly label: string };
 };
 
 export const caseStudies: CaseStudy[] = [
   {
-    client: "AI-Powered Business Operations Agency",
-    industry: "Business Services",
-    scope: "Multi-agent AI infrastructure for agency operations",
+    client: "AI Agents for Business Owners",
+    industry: "AI Services",
+    scope: "Setup, training and support at Cyndra AI",
     description:
-      "Architected and deployed a multi-agent AI team to handle day-to-day agency operations — communications, task routing, bookkeeping support, and client workflows. Built on a self-hosted gateway with six specialized AI agents operating across Telegram and WhatsApp, replacing manual coordination overhead with autonomous systems.",
+      "Business owners want an assistant that works on their own computer, with their own accounts. I set the agents up on the client's machine, connect them to email, calendar, files and chat, train the client on live calls, and fix problems remotely when something stops.",
     outcomes: [
-      "Multi-agent AI architecture (6 specialized agents)",
-      "Self-hosted LLM gateway on cloud VPS",
-      "Telegram & WhatsApp integration for real-time operations",
-      "Automated task routing and internal communications",
-      "AI-assisted bookkeeping and client workflow support",
+      "Agents running on clients' own machines",
+      "Email, calendar, files and chat connected",
+      "Live training calls with each client",
+      "Fixes checked on the client's real setup before I call them done",
     ],
-    tags: ["AI", "Automation", "Infrastructure", "Operations"],
-    stack: "OpenClaw · Python · Telegram Bot API · WhatsApp (Baileys) · Linux VPS",
-    githubUrl: "https://github.com/jasherjoshuachan/claude-max-api-proxy",
+    tags: ["AI Agents", "Client Support", "Training"],
+    stack: "Claude · OpenAI · MCP · Telegram · Slack · macOS",
   },
   {
-    client: "True Hub Solutions (Internal)",
-    industry: "Business Services · Automation",
-    scope: "Automated WhatsApp client intake pipeline",
+    client: "Automation Health Check",
+    industry: "Operations",
+    scope: "Catches automations that fail quietly",
     description:
-      "Built a structured client intake system on top of WhatsApp Cloud API. Inbound messages from the portfolio and website hit a dedicated THS number, trigger an n8n webhook workflow, auto-acknowledge the contact, log them to a CRM, and push a real-time notification to the ops channel — replacing a manual inbox with an auditable, zero-touch intake process.",
+      "An automation can report success and still send old data. I built a daily check that watches every scheduled job and, for the ones people rely on, reads what was actually sent and compares it with what it should say.",
     outcomes: [
-      "WhatsApp Cloud API integration via Meta Business Platform",
-      "n8n webhook workflow for real-time message processing",
-      "Auto-reply with intake acknowledgement on first contact",
-      "CRM logging to Notion with contact details & timestamp",
-      "Instant ops notification routed to personal WhatsApp",
-      "Clean separation: org intake number vs. personal comms",
+      "Watches 152 scheduled jobs",
+      "Exposed a failure that had silently stopped five scheduled sends",
+      "Checks the content, not only the success light",
+      "Names the job and the reason when something is stale",
     ],
-    tags: ["WhatsApp API", "n8n", "Meta Cloud", "Automation"],
-    stack: "WhatsApp Cloud API · Meta Business Platform · n8n · Notion · Linux VPS",
-    githubUrl: "https://github.com/jasherjoshuachan/ths-whatsapp-intake",
+    tags: ["Reliability", "Monitoring", "Automation"],
+    stack: "Python · n8n · Telegram",
+  },
+  {
+    client: "Bulig",
+    industry: "Open Source",
+    scope: "Framework for AI coding agents",
+    description:
+      "Bulig means \"lend a hand\" in Hiligaynon. It takes a coding job from plan to merged change, with a person approving the plan and the merge. Every feature is a plugin, and a plugin can only use what it declares.",
+    outcomes: [
+      "People approve the plan and the merge",
+      "Plugins are refused anything they didn't declare",
+      "Can check the live site after a change and offer to undo it",
+      "Free to use under the MIT licence",
+    ],
+    tags: ["Open Source", "TypeScript", "AI Agents"],
+    stack: "TypeScript · Node.js · SQLite · Claude Code · GitHub",
+    link: { href: "https://github.com/jasherjoshuachan/bulig", label: "View the code on GitHub" },
+  },
+  {
+    client: "Zero to Agent",
+    industry: "Education",
+    scope: "Free course on building AI agents",
+    description:
+      "A plain-language course that takes a beginner from \"what is a model\" to a working agent. I wrote the lessons and built the site. There's no login, and progress stays in the learner's own browser.",
+    outcomes: [
+      "Starts from zero, no coding background assumed",
+      "Lessons, hands-on labs and review practice",
+      "Placement quiz and glossary",
+      "Free, with no account needed",
+    ],
+    tags: ["Course", "Writing", "Web App"],
+    stack: "Astro · Starlight",
+    link: { href: "https://learn.truehubsolutions.com", label: "Open the course" },
+  },
+  {
+    client: "OpenClaw Agent Team",
+    industry: "Business Services",
+    scope: "Six agents for agency operations",
+    description:
+      "My first multi-agent system, built to run my own agency. Six specialised agents handled messages, task routing and bookkeeping support over Telegram and WhatsApp, from a single cloud server. It's retired now, and what it taught me shapes how I build agents today.",
+    outcomes: [
+      "Six specialised agents with 22 custom skills",
+      "Self-hosted on one cloud server",
+      "Reached through Telegram and WhatsApp",
+      "Built and run solo",
+    ],
+    tags: ["Multi-Agent", "Infrastructure", "Operations"],
+    stack: "OpenClaw · Python · Telegram Bot API · WhatsApp · Linux VPS",
+    link: { href: "https://github.com/jasherjoshuachan/claude-max-api-proxy", label: "View a component on GitHub" },
+  },
+  {
+    client: "WhatsApp Client Intake",
+    industry: "Business Services",
+    scope: "Built for True Hub Solutions",
+    description:
+      "New enquiries used to land in a personal inbox. This pipeline gives them their own WhatsApp number, replies to each one, logs the contact and alerts the team.",
+    outcomes: [
+      "Automatic first reply to each enquiry",
+      "Contact details and time logged to Notion",
+      "Instant alert to the team",
+      "Business messages kept apart from personal ones",
+    ],
+    tags: ["WhatsApp API", "n8n", "Notion"],
+    stack: "WhatsApp Cloud API · n8n · Notion · Linux VPS",
+    link: { href: "https://github.com/jasherjoshuachan/ths-whatsapp-intake", label: "View documentation on GitHub" },
   },
   {
     client: "Recycled Materials Trading Client",
     industry: "Waste Management & Recycling",
-    scope: "Full operational infrastructure",
+    scope: "Finance and operations systems",
     description:
-      "Inherited a business running entirely on spreadsheets and manual processes. Built the complete financial and operational stack from scratch — giving the team accurate books, automated payroll, and a unified web platform to manage the business day-to-day.",
+      "The business ran on spreadsheets and manual work. I set up the books in Xero, then built payroll, leave and expense systems around them and a web app for the daily work.",
     outcomes: [
       "Xero bookkeeping set up from scratch",
-      "Custom payroll & leave management system",
-      "Automated expense tracking & categorisation",
-      "Internal web application for daily operations",
+      "Custom payroll and leave system",
+      "Expense tracking connected to Xero",
+      "Internal web app for daily operations",
     ],
-    tags: ["Xero", "Payroll", "Web App", "Automation"],
+    tags: ["Xero", "Payroll", "Web App"],
     stack: "AppSheet · FastAPI · Python · Google Sheets · Apps Script · Xero API",
-    githubUrl: "https://github.com/truehubsolutions/hsk-platform",
+    link: { href: "https://github.com/truehubsolutions/hsk-platform", label: "View documentation on GitHub" },
   },
   {
     client: "NGO / Foundation",
     industry: "Non-Profit",
-    scope: "Website + full automation stack",
+    scope: "Website and automation",
     description:
-      "Rebuilt the organisation's web presence and automated their core workflows — from communications to internal reporting. A lean team now operates with the leverage of a much larger one.",
+      "Rebuilt the organisation's website and automated its donor messages and internal reporting, so a small team spends less time on admin.",
     outcomes: [
-      "Website redesign & development",
-      "Automated donor & stakeholder communications",
-      "Internal reporting & data workflows",
-      "End-to-end operational process automation",
+      "Website redesign and development",
+      "Automated donor messages",
+      "Internal reporting workflows",
     ],
-    tags: ["Web Dev", "n8n", "Automation", "Operations"],
-    stack: "WordPress · n8n · Cloudflare Pages · Automation Workflows",
-    githubUrl: "https://github.com/truehubsolutions/wao-foundation-stack",
+    tags: ["Web Dev", "n8n", "Automation"],
+    stack: "WordPress · n8n · Cloudflare Pages",
+    link: { href: "https://github.com/truehubsolutions/wao-foundation-stack", label: "View documentation on GitHub" },
   },
 ];
 
@@ -135,11 +196,11 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [
   {
     category: "AI & Automation",
-    skills: ["AI Agent Architecture", "Multi-Agent Systems", "Claude (Anthropic)", "OpenAI API", "LLM Integration", "Prompt Engineering", "Workflow Automation", "Business Process Automation", "n8n", "System Integration", "Data Pipelines"],
+    skills: ["AI Agents", "Multi-Agent Systems", "Claude API", "OpenAI API", "MCP", "n8n", "Durable Workflows", "Prompt Design", "Human Approval Flows", "System Integration"],
   },
   {
     category: "Development & Infrastructure",
-    skills: ["Python", "FastAPI", "TypeScript", "Next.js", "React", "Tailwind CSS", "Google Apps Script", "AppSheet", "REST API Integration", "Xero API", "WhatsApp Cloud API", "Telegram Bot API", "WordPress", "Cloudflare Workers", "Cloudflare Pages", "Git", "Linux / VPS", "Server Deployment"],
+    skills: ["TypeScript", "JavaScript", "Node.js", "React", "Next.js", "Tailwind CSS", "REST APIs", "SQL (basics)", "Python (working)", "FastAPI", "Google Apps Script", "AppSheet", "WordPress", "Cloudflare", "Git", "Linux Servers"],
   },
   {
     category: "Finance & Accounting",
@@ -151,7 +212,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: "Workspace & Collaboration",
-    skills: ["Google Workspace", "Notion", "Figma / Canva", "Docker", "GitHub Actions", "Postman", "VS Code", "SSH / CLI"],
+    skills: ["Google Workspace", "Notion", "Figma / Canva", "Docker (basics)", "GitHub Actions", "Postman", "VS Code", "SSH / CLI"],
   },
   {
     category: "Tools & Tech",
@@ -170,22 +231,31 @@ export type TimelineItem = {
 
 export const timeline: TimelineItem[] = [
   {
-    period: "Nov 2025 – Present",
-    role: "Founder · AI Automation Engineer & Systems Developer",
-    company: "True Hub Solutions",
-    location: "Philippines (Remote)",
+    period: "May 2026 – Present",
+    role: "Director of Artificial Intelligence",
+    company: "Cyndra AI",
+    location: "Remote",
     type: "current",
     description:
-      "Founded a boutique consultancy shipping production multi-agent systems, end-to-end workflow automation, and operational platforms for SMEs and AI-native agencies across AU, US, SG, NZ, UK, PNG, and PH. Stack: Claude · OpenAI · n8n · Python · Next.js · Cloudflare. Notable: OpenClaw multi-agent gateway, WhatsApp Cloud API intake pipeline.",
+      "Joined as AI Automation Engineer and was promoted in November 2026. I set up and support AI agents for clients, built the reporting behind the outreach operation, run content workflows that wait for human approval, and produce the founders' weekly growth report.",
+  },
+  {
+    period: "Nov 2025 – Present",
+    role: "Founder · AI Automation Engineer",
+    company: "True Hub Solutions",
+    location: "Remote",
+    type: "current",
+    description:
+      "My own consultancy for international small businesses: AI agents, workflow automation, websites and internal tools. Built OpenClaw, a six-agent system, and a WhatsApp intake pipeline.",
   },
   {
     period: "Oct 2024 – Nov 2025",
-    role: "Founder · Automation-First Bookkeeper",
+    role: "Founder · Bookkeeper",
     company: "JChan Bookkeeping Services",
-    location: "Philippines (Remote)",
-    type: "current",
+    location: "Remote",
+    type: "business",
     description:
-      "Specialist bookkeeping practice built on automation-first principles: AI-assisted categorization, custom Xero/QBO integrations, and operational dashboards that eliminate manual close cycles. Foundation for True Hub Solutions.",
+      "Kept multi-currency books in Xero and QuickBooks for international small businesses, and built payroll, leave and expense tools to replace manual work. It grew into True Hub Solutions.",
   },
   {
     period: "Feb 2023 – Feb 2026",
@@ -194,7 +264,7 @@ export const timeline: TimelineItem[] = [
     location: "Remote",
     type: "business",
     description:
-      "Managed daily operations for a lifestyle magazine — content scheduling, vendor relations, workflows, and process automation.",
+      "Managed daily operations for a lifestyle magazine: content scheduling, vendor relations, workflows, and process automation.",
   },
   {
     period: "Jan 2022 – Dec 2024",
@@ -212,7 +282,7 @@ export const timeline: TimelineItem[] = [
     location: "Singapore",
     type: "corporate",
     description:
-      "Managed front office operations for a Singapore boutique hotel — revenue management, reservations, team supervision, and guest experience.",
+      "Managed front office operations for a Singapore boutique hotel: revenue management, reservations, team supervision, and guest experience.",
   },
   {
     period: "Nov 2017 – Feb 2018",
@@ -230,7 +300,7 @@ export const timeline: TimelineItem[] = [
     location: "Singapore",
     type: "corporate",
     description:
-      "First stint at CherryLoft — front office operations, reservations, and guest relations.",
+      "First stint at CherryLoft: front office operations, reservations, and guest relations.",
   },
   {
     period: "Oct 2015 – Mar 2016",
@@ -239,7 +309,7 @@ export const timeline: TimelineItem[] = [
     location: "Singapore",
     type: "early",
     description:
-      "Full restaurant operations management — staffing, P&L, service standards, and vendor relations.",
+      "Full restaurant operations management: staffing, P&L, service standards, and vendor relations.",
   },
   {
     period: "Sep 2014 – Sep 2015",
@@ -253,9 +323,9 @@ export const timeline: TimelineItem[] = [
 ];
 
 export const stats = [
-  { value: "10+", label: "Years Experience", sub: "Operations → Automation" },
-  { value: "6", label: "Agents in Production", sub: "OpenClaw · Running 24/7" },
-  { value: "2", label: "Active Clients", sub: "International Retainers" },
+  { value: "10+", label: "Years Experience", sub: "Hotels, books, then AI" },
+  { value: "6", label: "Months to Director", sub: "At Cyndra AI" },
+  { value: "18", label: "Public Projects", sub: "Code on GitHub" },
 ];
 
 export const education = {
@@ -264,7 +334,6 @@ export const education = {
   fullDegree: "Bachelor of Science in Business Administration",
   institution: "University of St. La Salle",
   period: "2009 – 2013",
-  location: "Bacolod City, Philippines",
 };
 
 export const credentials = [

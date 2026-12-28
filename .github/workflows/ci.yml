@@ -30,8 +30,6 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          NEXT_PUBLIC_N8N_RESUME_WEBHOOK: https://example.com/webhook/ci-placeholder
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium

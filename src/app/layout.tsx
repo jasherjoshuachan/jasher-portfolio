@@ -30,12 +30,12 @@ const dmSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://jasherchan.truehubsolutions.com"),
 
-  title: "Jasher Joshua Chan | AI Automation Engineer · n8n & Claude",
+  title: "Jasher Joshua Chan | Director of AI · Agents & Automation",
   description:
-    "AI Automation Engineer building production multi-agent systems and end-to-end workflow automation. n8n · Claude · OpenClaw. Operations engineered to run themselves.",
+    "Director of AI building agents and workflow automation that do real work inside businesses, with human approval and checks built in. Open to remote roles and consulting.",
 
   keywords: [
-    "AI Automation Engineer", "Workflow Automation", "n8n", "Claude AI", "Agent Systems",
+    "Director of AI", "AI Automation Engineer", "Workflow Automation", "n8n", "Claude AI", "Agent Systems",
     "AI Agent Architecture", "Multi-Agent Systems", "Generative AI", "Workflow Engineer",
     "Automation Engineer", "Business Process Automation", "Jasher Chan",
     "Xero Advisor", "QuickBooks ProAdvisor",
@@ -54,9 +54,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Jasher Joshua Chan | AI Automation Engineer · n8n & Claude",
+    title: "Jasher Joshua Chan | Director of AI · Agents & Automation",
     description:
-      "I build AI-powered systems that run themselves. n8n · Claude · OpenClaw · Agent Systems. Open to Work & Consulting.",
+      "I build AI systems that do real work inside businesses, and keep them honest once they're live. Open to work and consulting.",
     url: "https://jasherchan.truehubsolutions.com",
     siteName: "Jasher Joshua A. Chan",
     images: [
@@ -64,18 +64,18 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Jasher Joshua Chan — AI Automation Engineer · n8n · Claude · Agent Systems",
+        alt: "Jasher Joshua Chan, Director of AI. AI Agents · Automation · Operations",
       },
     ],
     type: "profile",
-    locale: "en_PH",
+    locale: "en_US",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Jasher Joshua Chan | AI Automation Engineer · n8n & Claude",
+    title: "Jasher Joshua Chan | Director of AI · Agents & Automation",
     description:
-      "I build AI-powered systems that run themselves. n8n · Claude · OpenClaw · Agent Systems. Open to Work & Consulting.",
+      "I build AI systems that do real work inside businesses, and keep them honest once they're live. Open to work and consulting.",
     images: ["/og-image.png"],
   },
 };

@@ -6,7 +6,7 @@
  *
  * Output: public/og-image.png (1200x630, retina via deviceScaleFactor 2)
  */
-const { chromium } = require('/Users/jasher/.npm/_npx/e41f203b7505f1fb/node_modules/playwright');
+const { chromium } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 
@@ -139,8 +139,8 @@ const html = `<!DOCTYPE html>
     <div class="name name-line-2">Joshua</div>
     <div class="name name-line-3">A. Chan</div>
     <div class="accent"></div>
-    <div class="role">AI Automation Engineer</div>
-    <div class="creds">n8n · Claude · Agent Systems</div>
+    <div class="role">Director of AI</div>
+    <div class="creds">AI Agents · Automation · Operations</div>
     <div class="status"><span class="dot"></span><span>Open to Work &amp; Consulting</span></div>
   </div>
   <div class="url">jasherchan.truehubsolutions.com</div>

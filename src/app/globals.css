@@ -100,16 +100,16 @@ body {
 .animate-orb-float-b { animation: orb-float-b 58s ease-in-out infinite; }
 
 /* ─── Sidebar: graduated compression so contact row stays visible ─────────── */
-/* Tier 1 (≤900px): hide ATS hint only — saves ~30px, zero visual cramping   */
-@media (max-height: 900px) {
-  .sid-hint { display: none !important; }
-}
-/* Tier 2 (≤800px): also tighten buttons + nav items                         */
+/* Tier 1 (≤800px): tighten buttons + nav items                              */
 @media (max-height: 800px) {
   .sid-btn { padding-top: 0.375rem !important; padding-bottom: 0.375rem !important; margin-top: 0.375rem !important; }
   .sid-nav a { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
 }
-/* Tier 3 (≤700px): shrink avatar + profile padding for very short viewports */
+/* Tier 2 (≤700px): shrink avatar + profile padding for very short viewports.
+   The Word resume link goes too, but only beside the page (md and up): on a phone the block scrolls. */
+@media (max-height: 700px) and (min-width: 768px) {
+  .sid-hint { display: none !important; }
+}
 @media (max-height: 700px) {
   .sid-profile { padding: 1rem 1.25rem !important; }
   .sid-av      { margin-bottom: 0.375rem !important; }

@@ -1,6 +1,6 @@
 # Jasher Chan — Portfolio
 
-Source for [jasherchan.truehubsolutions.com](https://jasherchan.truehubsolutions.com) — the personal site of an AI Automation Engineer based in Bacolod, Philippines.
+Source for [jasherchan.truehubsolutions.com](https://jasherchan.truehubsolutions.com) — the personal site of a Director of AI who builds agents and automation.
 
 ## Stack
 
@@ -8,14 +8,13 @@ Source for [jasherchan.truehubsolutions.com](https://jasherchan.truehubsolutions
 - **UI:** React 19, TypeScript, Tailwind CSS v4, Framer Motion, Lucide icons
 - **Hosting:** Cloudflare Pages (static)
 - **OG image generation:** Sharp (Node script — see [scripts/generate-og.js](scripts/generate-og.js))
-- **Form backend:** [n8n](https://n8n.io) webhook → Notion (with email-based dedup) → Gmail draft
 - **Booking:** [Cal.com](https://cal.com/truehubsolutions/career-chat)
 
 ## Local development
 
 ```bash
 npm install
-cp .env.local.example .env.local   # fill in NEXT_PUBLIC_N8N_RESUME_WEBHOOK
+cp .env.local.example .env.local   # optional: Google Tag Manager ID
 npm run dev                         # http://localhost:3000
 ```
 
@@ -31,7 +30,6 @@ So merging a PR to `main` puts it live. It needs, in the repo's Production envir
 
 - secret `CLOUDFLARE_API_TOKEN` (a token that can only edit Cloudflare Pages)
 - secret `CLOUDFLARE_ACCOUNT_ID`
-- variable `NEXT_PUBLIC_N8N_RESUME_WEBHOOK` (the build fails without it)
 
 To deploy by hand (rare), with the same token in your shell:
 
@@ -67,7 +65,7 @@ jasher-portfolio/
 | `npm run lint` | ESLint via [eslint-config-next](https://www.npmjs.com/package/eslint-config-next) |
 | `npm run typecheck` | `tsc --noEmit` — verifies the build will type-check |
 | `npm run generate:og` | Regenerate `public/og-image.png` from React markup |
-| `npm run test:a11y` | Playwright + axe scan of the home page (`tests/a11y.spec.ts`). Outside CI it uses whatever is already serving on port 3417 (the test port, kept off 3000 so a dev server or port forward there is never tested by mistake); otherwise it builds the site itself with a placeholder webhook (no `.env.local` needed) and serves `./out` there. Needs `python3` and a one-time `npx playwright install chromium` |
+| `npm run test:a11y` | Playwright + axe scan of the home page (`tests/a11y.spec.ts`). Outside CI it uses whatever is already serving on port 3417 (the test port, kept off 3000 so a dev server or port forward there is never tested by mistake); otherwise it builds the site itself (no `.env.local` needed) and serves `./out` there. Needs `python3` and a one-time `npx playwright install chromium` |
 | `npm run test:visual` | Compares a full-page screenshot against the approved baseline (`tests/visual.spec.ts`). Skipped unless `VISUAL_BASELINE_APPROVAL_ID` is set. No baseline exists yet, so run `test:visual:approve` first |
 | `npm run test:visual:approve` | Same spec with `--update-snapshots`: overwrites the baseline. Needs `VISUAL_BASELINE_APPROVAL_ID` set, otherwise the spec skips and writes nothing. Run it only after Jasher approves the new look |
 
@@ -108,7 +106,7 @@ GitHub Actions runs `typecheck`, `build` and `test:a11y` on pushes and pull requ
 
 ## Notes
 
-- This is a static site — no server-side rendering, no API routes. The resume form posts directly to an n8n webhook on the same infrastructure.
+- This is a static site — no server-side rendering, no API routes. The resume buttons are plain downloads from `public/`.
 - Fonts (Space Grotesk for headings, DM Sans for body) are self-hosted via `next/font` to avoid external font loads.
 - The CV PDF in [public/jasher-cv.pdf](public/jasher-cv.pdf) is generated separately via the visual-CV pipeline (Playwright HTML → PDF) — not built here.
 
