@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
-import { Phone, Mail, MapPin, ExternalLink, Calendar, FileText, GitBranch } from "lucide-react";
+import { Mail, ExternalLink, Calendar, FileDown, GitBranch } from "lucide-react";
 import { person, credentials } from "@/lib/data";
-import RequestResumeModal from "./RequestResumeModal";
 
 const navLinks = ["About", "Services", "Work", "Skills", "Contact"];
 const sectionIds = ["about", "services", "work", "skills", "contact"];
@@ -30,7 +29,6 @@ const contactItemVariants: Variants = {
 export default function Sidebar() {
   const [scrollActive, setScrollActive] = useState("about");
   const [hoverActive, setHoverActive] = useState<string | null>(null);
-  const [resumeOpen, setResumeOpen] = useState(false);
   const active = hoverActive ?? scrollActive;
 
   useEffect(() => {
@@ -121,7 +119,7 @@ export default function Sidebar() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="text-ink-muted text-xs leading-snug px-2"
         >
-          AI Automation Engineer ·<br />n8n · Claude · Agent Systems
+          {person.title}<br />{person.subtitle}
         </motion.p>
 
         {/* Availability badge */}
@@ -169,27 +167,29 @@ export default function Sidebar() {
           Schedule a Call
         </motion.a>
 
-        {/* Request Resume */}
-        <motion.button
-          onClick={() => setResumeOpen(true)}
+        {/* Resume downloads */}
+        <motion.a
+          href={person.resume.pdf}
+          download
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.63 }}
-          className="sid-btn mt-2 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-white/6 hover:bg-white/12 border border-white/12 text-ink-muted hover:text-ink-text text-sm font-semibold transition-colors cursor-pointer"
+          className="sid-btn mt-2 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-white/6 hover:bg-white/12 border border-white/12 text-ink-muted hover:text-ink-text text-sm font-semibold transition-colors"
         >
-          <FileText className="w-4 h-4" />
-          Request Resume
-        </motion.button>
-        {resumeOpen && <RequestResumeModal onClose={() => setResumeOpen(false)} />}
+          <FileDown className="w-4 h-4" />
+          Download Resume
+        </motion.a>
 
-        {/* ATS hint */}
         <motion.p
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.66 }}
           className="sid-hint text-center text-[10px] text-ink-muted mt-1.5"
         >
-          Uploading to a job portal?<br />The email includes both formats.
+          Uploading to a job portal?<br />
+          <a href={person.resume.word} download className="underline underline-offset-2 hover:text-ink-text transition-colors">
+            Get the Word version
+          </a>
         </motion.p>
 
         {/* LinkedIn */}
@@ -265,14 +265,6 @@ export default function Sidebar() {
       >
         <motion.a
           variants={contactItemVariants}
-          href={`tel:${person.contact.phone}`}
-          className="flex items-center gap-2.5 text-ink-muted hover:text-ink-text text-sm transition-colors"
-        >
-          <Phone className="w-4 h-4 text-accent flex-shrink-0" />
-          <span>{person.contact.phone}</span>
-        </motion.a>
-        <motion.a
-          variants={contactItemVariants}
           href={`mailto:${person.contact.email}`}
           title={person.contact.email}
           className="flex items-center gap-2.5 text-ink-muted hover:text-ink-text text-xs transition-colors"
@@ -280,13 +272,6 @@ export default function Sidebar() {
           <Mail className="w-4 h-4 text-accent flex-shrink-0" />
           <span>{person.contact.email}</span>
         </motion.a>
-        <motion.div
-          variants={contactItemVariants}
-          className="flex items-start gap-2.5 text-ink-muted text-sm"
-        >
-          <MapPin className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
-          <span>{person.contact.location}</span>
-        </motion.div>
       </motion.div>
     </motion.aside>
   );

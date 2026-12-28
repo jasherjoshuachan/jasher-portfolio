@@ -18,7 +18,7 @@ export default defineConfig({
     ? undefined
     : {
         command:
-          `NEXT_PUBLIC_N8N_RESUME_WEBHOOK=https://example.com/webhook/ci-placeholder npm run build && python3 -m http.server ${PORT} -d out`,
+          `npm run build && python3 -m http.server ${PORT} -d out`,
         url: `http://127.0.0.1:${PORT}`,
         reuseExistingServer: !process.env.CI,
       },

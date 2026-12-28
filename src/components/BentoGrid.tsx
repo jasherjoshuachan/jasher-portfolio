@@ -11,7 +11,6 @@ import {
   Calendar,
   Mail,
   Check,
-  Phone,
   ExternalLink,
   GitBranch,
 } from "lucide-react";
@@ -127,10 +126,10 @@ function AnimatedStat({
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -2 }}
       transition={{ duration: 0.5, delay: 0.3 + delay, ease: [0.4, 0, 0.2, 1] }}
-      className={`rounded-2xl p-6 shadow-sm border cursor-default flex flex-col justify-center hover:shadow-md transition-shadow duration-200 ${accent.bg} ${accent.border}`}
+      className={`rounded-2xl p-3 sm:p-6 shadow-sm border cursor-default flex flex-col justify-center hover:shadow-md transition-shadow duration-200 ${accent.bg} ${accent.border}`}
     >
-      <p className="font-heading text-4xl text-accent mb-1">{display}{suffix}</p>
-      <p className="text-sm font-semibold text-text">{label}</p>
+      <p className="font-heading text-3xl sm:text-4xl text-accent mb-1">{display}{suffix}</p>
+      <p className="text-xs sm:text-sm font-semibold text-text">{label}</p>
       <p className="text-xs text-text-muted mt-0.5">{sub}</p>
     </motion.div>
   );
@@ -175,17 +174,11 @@ const sectionTransition = (delay: number) => ({
 
 export default function BentoGrid() {
   const [emailCopied, setEmailCopied] = useState(false);
-  const [phoneCopied, setPhoneCopied] = useState(false);
 
   function copyEmail() {
     navigator.clipboard.writeText(person.contact.email);
     setEmailCopied(true);
     setTimeout(() => setEmailCopied(false), 2000);
-  }
-  function copyPhone() {
-    navigator.clipboard.writeText(person.contact.phone);
-    setPhoneCopied(true);
-    setTimeout(() => setPhoneCopied(false), 2000);
   }
 
   return (
@@ -235,7 +228,7 @@ export default function BentoGrid() {
             animate="animate"
             transition={sectionTransition(0.3)}
           >
-            <div className="flex-1 grid grid-cols-3 gap-6">
+            <div className="flex-1 grid grid-cols-3 gap-3 sm:gap-6">
               {stats.map((stat, i) => (
                 <AnimatedStat
                   key={stat.label}
@@ -376,15 +369,15 @@ export default function BentoGrid() {
                       </motion.div>
                     ))}
                   </div>
-                  {cs.githubUrl && (
+                  {cs.link && (
                     <a
-                      href={cs.githubUrl}
+                      href={cs.link.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 mt-4 pt-3 border-t border-border/40 text-xs text-text-muted hover:text-accent transition-colors font-medium w-full"
                     >
-                      <GitBranch className="w-3.5 h-3.5 flex-shrink-0" />
-                      View documentation on GitHub
+                      {cs.link.href.startsWith("https://github.com/") && <GitBranch className="w-3.5 h-3.5 flex-shrink-0" />}
+                      {cs.link.label}
                       <ExternalLink className="w-3 h-3 ml-auto flex-shrink-0 opacity-60" />
                     </a>
                   )}
@@ -522,10 +515,6 @@ export default function BentoGrid() {
                   <p className="text-sm font-semibold text-text-muted mt-0.5">
                     {education.institution}
                   </p>
-                  <div className="flex items-center gap-1 text-xs text-text-muted mt-1">
-                    <MapPin className="w-3 h-3" />
-                    {education.location}
-                  </div>
                   <p className="text-xs text-text-muted mt-0.5">{education.period}</p>
                 </div>
               </div>
@@ -562,10 +551,10 @@ export default function BentoGrid() {
               <div className="relative text-center">
                 <Label center>Ready to Work Together?</Label>
                 <h3 className="font-heading text-2xl md:text-3xl text-text mt-2 mb-2">
-                  Let&apos;s talk about your business.
+                  Let&apos;s talk about the work.
                 </h3>
                 <p className="text-sm text-text-muted mb-6 max-w-md mx-auto">
-                  Book a free discovery call to discuss your AI automation, agent systems, or workflow engineering goals. International engagements welcome.
+                  Hiring for an AI or automation role, or want something built? Book a free call. I work remotely with teams anywhere.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center max-w-sm mx-auto">
                   <a
@@ -575,7 +564,7 @@ export default function BentoGrid() {
                     className="flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-accent text-white text-sm font-semibold hover:bg-accent-hover transition-colors shadow-sm"
                   >
                     <Calendar className="w-4 h-4" />
-                    Book a Discovery Call
+                    Book a Call
                   </a>
                   <a
                     href={`mailto:${person.contact.email}`}
@@ -586,14 +575,6 @@ export default function BentoGrid() {
                     {emailCopied ? "Copied!" : "Send Email"}
                   </a>
                 </div>
-                <a
-                  href={`tel:${person.contact.phone.replace(/\s/g, "")}`}
-                  onClick={copyPhone}
-                  className="inline-flex items-center gap-1.5 mt-4 text-sm text-text-muted hover:text-accent hover:underline transition-colors font-medium"
-                >
-                  {phoneCopied ? <Check className="w-3.5 h-3.5" /> : <Phone className="w-3.5 h-3.5" />}
-                  {phoneCopied ? "Copied!" : person.contact.phone}
-                </a>
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-text-muted">
                   <a href={person.contact.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-accent transition-colors">
                     <ExternalLink className="w-3 h-3" />

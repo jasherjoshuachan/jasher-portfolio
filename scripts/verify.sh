@@ -22,7 +22,7 @@ fi
 npm ci --silent
 npm run -s typecheck
 npm run -s lint
-NEXT_PUBLIC_N8N_RESUME_WEBHOOK=https://example.com/webhook/ci-placeholder npm run -s build
+npm run -s build
 
 python3 -m http.server "$PORT" --bind 127.0.0.1 -d out >/dev/null 2>&1 &
 server=$!

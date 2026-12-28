@@ -35,11 +35,7 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: |
-          test -n "$NEXT_PUBLIC_N8N_RESUME_WEBHOOK" || { echo "repo variable NEXT_PUBLIC_N8N_RESUME_WEBHOOK is not set"; exit 1; }
-          npm run build
-        env:
-          NEXT_PUBLIC_N8N_RESUME_WEBHOOK: ${{ vars.NEXT_PUBLIC_N8N_RESUME_WEBHOOK }}
+        run: npm run build
 
       # wrangler 4.176 needs Node 22.19+; the build stays on Node 20 like CI.
       - uses: actions/setup-node@v4

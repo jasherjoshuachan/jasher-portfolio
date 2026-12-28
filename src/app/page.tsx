@@ -8,19 +8,12 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Jasher Joshua A. Chan",
-  jobTitle: "AI Automation Engineer & Systems Developer",
+  jobTitle: "Director of Artificial Intelligence",
   description:
-    "AI Automation Engineer specialising in multi-agent architectures, workflow automation, and operational platforms for international SMEs and AI-native agencies. Certified QuickBooks ProAdvisor and Xero Advisor — automation that handles real money correctly.",
+    "Director of AI who builds AI agents and workflow automation for businesses, with human approval and checks built in. Background in bookkeeping and hotel operations. Certified QuickBooks ProAdvisor and Xero Advisor.",
   url: "https://jasherchan.truehubsolutions.com",
   image: "https://jasherchan.truehubsolutions.com/jasher-avatar.png",
   email: "jasherchan@truehubsolutions.com",
-  telephone: "+63-991-916-4468",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Bacolod City",
-    addressRegion: "Negros Occidental",
-    addressCountry: "PH",
-  },
   sameAs: ["https://www.linkedin.com/in/jasherchan", "https://github.com/jasherjoshuachan"],
   alumniOf: {
     "@type": "CollegeOrUniversity",
