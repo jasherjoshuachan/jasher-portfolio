@@ -53,7 +53,6 @@ export const proofs: Proof[] = [
     how: "I set up the books in Xero first, then built the payroll, leave and expense tools around them, with a web app for daily operations.",
     checked: "I kept the books myself, so payroll and expenses had to agree with Xero.",
     tools: "AppSheet, Apps Script, FastAPI, Xero API",
-    link: { href: "https://github.com/truehubsolutions/hsk-platform", label: "Read the documentation" },
   },
   {
     problem: "New enquiries landed in a personal inbox",

@@ -51,8 +51,8 @@ jasher-portfolio/
 │   └── generate-og.js      # regenerates og-image.png (1200×630)
 └── src/
     ├── app/                # Next.js App Router (layout.tsx, page.tsx, sitemap, robots, JSON-LD)
-    ├── components/         # React components (sections, cards, motion wrappers)
-    └── lib/                # utilities
+    ├── components/         # Rail (contact panel) and Dashboard (the one screen)
+    └── lib/                # data.ts: all page copy
 ```
 
 ## Scripts

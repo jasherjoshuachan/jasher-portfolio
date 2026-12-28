@@ -20,16 +20,16 @@ function Label({ children }: { children: React.ReactNode }) {
 export default function Dashboard() {
   return (
     <main className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col gap-4 px-4 py-6 sm:px-6 lg:justify-center lg:px-8">
-      <section aria-label="Summary" className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10">
+      <section aria-label="Summary" className="grid gap-5 xl:grid-cols-[1fr_auto] xl:items-end xl:gap-10">
         <div>
           <p className="font-heading text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-balance text-text lg:text-[30px]">
             {person.headline}
           </p>
           <p className="mt-2 text-base text-text-muted">{person.summary}</p>
         </div>
-        <dl className="grid grid-cols-3 gap-4 lg:gap-7">
+        <dl className="grid grid-cols-3 gap-4 xl:gap-7">
           {facts.map((f) => (
-            <div key={f.value} className="flex flex-col lg:max-w-[140px]">
+            <div key={f.value} className="flex flex-col xl:max-w-[140px]">
               <dt className="order-2 mt-0.5 text-[13px] leading-snug text-text-muted">{f.label}</dt>
               <dd className="font-heading text-lg font-semibold leading-tight text-accent">{f.value}</dd>
             </div>
