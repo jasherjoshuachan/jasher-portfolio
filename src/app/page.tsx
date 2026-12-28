@@ -1,8 +1,5 @@
-import Sidebar from "@/components/Sidebar";
-import BentoGrid from "@/components/BentoGrid";
-import MobileNav from "@/components/MobileNav";
-import ScrollToTop from "@/components/ScrollToTop";
-import SectionPill from "@/components/SectionPill";
+import Dashboard from "@/components/Dashboard";
+import Rail, { Actions, Toolbox } from "@/components/Rail";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -38,13 +35,16 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="flex flex-col md:flex-row min-h-screen">
-        <Sidebar />
-        <BentoGrid />
+      <div className="flex min-h-dvh flex-col lg:flex-row">
+        <Rail />
+        <Dashboard />
+        <footer className="on-ink space-y-5 bg-ink-bg px-5 pb-28 pt-6 lg:hidden">
+          <Toolbox />
+        </footer>
       </div>
-      <SectionPill />
-      <MobileNav />
-      <ScrollToTop />
+      <nav aria-label="Contact" className="on-ink fixed inset-x-0 bottom-0 z-10 bg-ink-bg p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+        <Actions className="grid-cols-2" />
+      </nav>
     </>
   );
 }

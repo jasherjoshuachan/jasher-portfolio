@@ -72,7 +72,7 @@ const html = `<!DOCTYPE html>
      fully visible). Text block right edge sits ~30px before the
      photo begins, leaving clean breathing room. */
   .text {
-    position: absolute; left: 220px; top: 90px;
+    position: absolute; left: 220px; top: 112px;
     display: flex; flex-direction: column;
   }
 
@@ -108,18 +108,6 @@ const html = `<!DOCTYPE html>
     margin-top: 6px; letter-spacing: 0.01em;
   }
 
-  /* Open to work badge */
-  .status {
-    display: flex; align-items: center; gap: 12px;
-    margin-top: 16px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 20px; font-weight: 500; color: var(--text);
-  }
-  .dot {
-    width: 13px; height: 13px; border-radius: 50%;
-    background: #10B981;
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
-  }
 
   /* URL — aligned with text block left edge */
   .url {
@@ -141,7 +129,6 @@ const html = `<!DOCTYPE html>
     <div class="accent"></div>
     <div class="role">Director of AI</div>
     <div class="creds">AI Agents · Automation · Operations</div>
-    <div class="status"><span class="dot"></span><span>Open to Work &amp; Consulting</span></div>
   </div>
   <div class="url">jasherchan.truehubsolutions.com</div>
 </div>
