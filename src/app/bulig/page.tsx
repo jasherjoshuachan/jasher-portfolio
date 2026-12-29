@@ -149,6 +149,9 @@ export default function Bulig() {
 
         <section aria-labelledby="decisions" className="border-t border-border px-5 py-10 sm:px-8 lg:px-10 lg:py-14">
           <h2 id="decisions" className="section-title">Three decisions, and what each one cost</h2>
+          <p className="mt-3 max-w-[62ch] text-base leading-normal text-text-muted">
+            AI agents write much of Bulig’s code. I make the design decisions and approve every merge.
+          </p>
           <div className="mt-6 border-b border-border">
             {decisions.map((d) => (
               <div key={d.title} className="grid gap-x-8 gap-y-3 border-t border-border py-5 text-base leading-normal lg:grid-cols-[1.05fr_1.35fr_1.1fr_88px]">

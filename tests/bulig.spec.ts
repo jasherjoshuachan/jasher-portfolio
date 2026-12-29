@@ -106,6 +106,7 @@ for (const width of [390, 1440]) {
 test("the page has its own title, address and share picture", async ({ page, request }) => {
   await page.goto(url, { waitUntil: "networkidle" });
   await expect(page.locator("h1")).toHaveText("Try to break my AI agent");
+  await expect(page.getByText("AI agents write much of Bulig’s code.")).toBeVisible();
   await expect(page).toHaveTitle(/Try to break my AI agent/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://jasherchan.truehubsolutions.com/bulig");
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/bulig-og\.png$/);
