@@ -1,8 +1,8 @@
 export const person = {
   name: "Jasher Joshua A. Chan",
   title: "Director of AI",
-  headline: "I lead AI and automation for small and mid-size teams.",
-  summary: "I build it, train the people who use it, and check that it keeps working.",
+  headline: "I put AI to work in small teams, and make sure it keeps working.",
+  summary: "I build it, train the people who use it, and check the results.",
   email: "jasherchan@truehubsolutions.com",
   linkedin: "https://linkedin.com/in/jasherchan",
   github: "https://github.com/jasherjoshuachan",
@@ -16,7 +16,7 @@ export const person = {
 export const facts = [
   { value: "6 months", label: "from engineer to director, at Cyndra AI" },
   { value: "10+ years", label: "in hotels, finance and operations, then AI" },
-  { value: "18 projects", label: "public on GitHub" },
+  { value: "152 jobs", label: "watched by a daily check I built" },
 ];
 
 export type Proof = {
@@ -26,6 +26,7 @@ export type Proof = {
   readonly how: string;
   readonly checked: string;
   readonly tools: string;
+  readonly evidence?: "report" | "payroll" | "workflow";
   readonly link?: { readonly href: string; readonly label: string };
 };
 
@@ -37,6 +38,7 @@ export const proofs: Proof[] = [
     how: "Each job has a rule for what fresh output looks like. For the ones people rely on, the check reads what was actually sent, not only the success light.",
     checked: "I traced the stopped sends to one changed encryption key, fixed it, and confirmed the messages were arriving again.",
     tools: "Python, n8n, Telegram",
+    evidence: "report",
   },
   {
     problem: "Owners wanted AI on their own computers",
@@ -53,6 +55,7 @@ export const proofs: Proof[] = [
     how: "I set up the books in Xero first, then built the payroll, leave and expense tools around them, with a web app for daily operations.",
     checked: "I kept the books myself, so payroll and expenses had to agree with Xero.",
     tools: "AppSheet, Apps Script, FastAPI, Xero API",
+    evidence: "payroll",
   },
   {
     problem: "New enquiries landed in a personal inbox",
@@ -61,6 +64,7 @@ export const proofs: Proof[] = [
     how: "A dedicated business number feeds a workflow that answers the first message, saves the contact and alerts the team.",
     checked: "Each contact is saved with its details and time, so a missed enquiry shows up.",
     tools: "WhatsApp Cloud API, n8n, Notion",
+    evidence: "workflow",
     link: { href: "https://github.com/jasherjoshuachan/ths-whatsapp-intake", label: "Read the documentation" },
   },
 ];
