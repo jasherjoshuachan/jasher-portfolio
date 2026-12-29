@@ -15,10 +15,10 @@ function Covered({ className }: { className: string }) {
   return <span aria-hidden className={`block h-2.5 rounded-full bg-border ${className}`} />;
 }
 
-/** The check's own words from its 7 Dec 2026 report. Quoted exactly: don't edit the text, only cover lines. */
+/** The check's own words from its 7 Dec 2026 report. Quoted exactly: don't edit the text, only cover or drop lines. The highlight is ours. */
 function Report() {
   return (
-    <Figure caption="From the check’s report on 7 December 2026, word for word. Private parts are covered.">
+    <Figure caption="Excerpt from the check’s report on 7 December 2026, in its own words. Some parts are covered or left out.">
       <div className="space-y-3 p-4 text-sm leading-relaxed text-text sm:p-5">
         <div>
           <p className="font-semibold">Freshness check · Personal + THS jobs · Mon 7 Dec</p>
@@ -44,7 +44,7 @@ function Report() {
 
 const payrollRun = [
   "HR starts the run in the app",
-  "Hours, tax and net pay are worked out",
+  "Gross pay, tax and net pay are worked out",
   "A payslip is made for each person",
   "The totals post to Xero",
   "Managers get a summary by email",

@@ -43,14 +43,23 @@ test("each proof row opens its detail and closes the one before", async ({ page 
   }
 });
 
-test("the workflow picture loads", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.locator("details", { hasText: "WhatsApp intake" }).locator("summary").click();
+for (const [width, file] of [[390, "whatsapp-workflow-phone"], [1440, "whatsapp-workflow"]] as const) {
+  test(`opened rows fit and the workflow picture loads at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/", { waitUntil: "networkidle" });
 
-  const picture = page.locator("details[open] figure img").filter({ visible: true });
-  await expect(picture).toHaveCount(1);
-  await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-});
+    for (const proof of proofs) {
+      await page.locator("summary", { hasText: proof.problem }).click();
+      await expect(page.getByText(proof.checked)).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    }
+
+    const picture = page.locator("details[open] figure img").filter({ visible: true });
+    await expect(picture).toHaveCount(1);
+    await expect(picture).toHaveAttribute("src", `/${file}.webp`);
+    await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  });
+}
 
 test("references, path and public work are on the page", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
