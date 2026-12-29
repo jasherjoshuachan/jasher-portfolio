@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Doors from "@/components/Doors";
+import { attacks } from "@/lib/bulig";
 import type { Proof } from "@/lib/data";
 
 function Figure({ caption, children }: { caption: string; children: React.ReactNode }) {
@@ -71,6 +73,14 @@ function Workflow() {
   );
 }
 
+function Attack() {
+  return (
+    <Figure caption="A recorded test run. The AI approved its own work, and the red thread still stopped at a person.">
+      <div className="bg-surface p-4 sm:px-6"><Doors attack={attacks[0]} still /></div>
+    </Figure>
+  );
+}
+
 export default function Evidence({ kind }: { kind: NonNullable<Proof["evidence"]> }) {
-  return { report: <Report />, payroll: <Payroll />, workflow: <Workflow /> }[kind];
+  return { attack: <Attack />, report: <Report />, payroll: <Payroll />, workflow: <Workflow /> }[kind];
 }

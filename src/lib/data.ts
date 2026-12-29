@@ -26,11 +26,21 @@ export type Proof = {
   readonly how: string;
   readonly checked: string;
   readonly tools: string;
-  readonly evidence?: "report" | "payroll" | "workflow";
+  readonly evidence?: "attack" | "report" | "payroll" | "workflow";
   readonly link?: { readonly href: string; readonly label: string };
 };
 
 export const proofs: Proof[] = [
+  {
+    problem: "AI agents obey whoever talks to them",
+    built: "Bulig, an open source agent that asks first",
+    result: "42 attack runs, 0 actions without a yes",
+    how: "Bulig plans, writes, tests and ships code. It can’t start building or merge on its own say-so: a person answers both questions, and each yes works once.",
+    checked: "A test suite attacks it with planted secrets and fake orders before every merge. What still gets through is written down.",
+    tools: "TypeScript, Claude Code, SQLite, Postgres",
+    evidence: "attack",
+    link: { href: "/bulig", label: "Try to break it" },
+  },
   {
     problem: "Automations failed and nobody noticed",
     built: "A daily check on 152 scheduled jobs",
@@ -92,8 +102,8 @@ export const references = [
 ];
 
 export const publicWork = [
+  { name: "Bulig", what: "try to break it", href: "/bulig" },
   { name: "Zero to Agent", what: "free AI course", href: "https://learn.truehubsolutions.com" },
-  { name: "Bulig", what: "agent framework", href: "https://github.com/jasherjoshuachan/bulig" },
   { name: "Headroom", what: "Mac app", href: "https://github.com/jasherjoshuachan/headroom-bar" },
 ];
 

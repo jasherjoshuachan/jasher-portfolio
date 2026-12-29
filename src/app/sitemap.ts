@@ -7,5 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: "https://jasherchan.truehubsolutions.com",
     },
+    {
+      url: "https://jasherchan.truehubsolutions.com/bulig",
+    },
   ];
 }

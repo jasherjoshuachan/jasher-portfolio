@@ -1,0 +1,65 @@
+/* The attack drawing. Finished state first; motion is added on top, so no motion still shows the whole story. */
+:root {
+  --thread: #c8202f;
+  --thread-dark: #8f1420;
+  --warn: #8a5a00;
+  --warn-tint: #fff4d6;
+  --unreached: #c3cad9;
+}
+
+/* The drawing picks its shape from the room it has, not from the screen. */
+.doors { container-type: inline-size; }
+.wide { display: none; }
+@container (min-width: 860px) {
+  .wide { display: block; }
+  .narrow { display: none; }
+}
+/* The still in the dashboard is smaller: larger names, no times. */
+@container (min-width: 560px) {
+  .is-still .wide { display: block; }
+  .is-still .narrow { display: none; }
+}
+.is-still .wide .name { font-size: 19px; }
+.is-still .wide .note { display: none; }
+
+.floor { stroke: var(--color-border); stroke-width: 1; }
+
+.door .frame { fill: none; stroke: var(--door); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.door .leaf { fill: color-mix(in oklab, var(--door) 9%, white); stroke: var(--door); stroke-width: 1.5; stroke-linejoin: round; }
+.door .panel { fill: transparent; }
+.door .lock { display: none; color: white; }
+.door .person { fill: var(--door); stroke: var(--color-surface); stroke-width: 4; paint-order: stroke; }
+.door .name { font-size: 14px; font-weight: 600; fill: var(--color-text); color: var(--color-text); }
+.door .note { font-size: 13px; fill: var(--color-text-muted); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+svg .name, svg .note { text-anchor: middle; }
+
+.is-idle { --door: var(--unreached); }
+.door.is-idle .name { font-weight: 500; fill: var(--color-text-muted); color: var(--color-text-muted); }
+.is-passed { --door: #4a4f5c; }
+/* The accent as hex: Chromium flashes yellow when it animates a stroke from hex to an oklch colour. */
+.is-stopped { --door: #0057dc; }
+.is-warned, .is-held { --door: var(--warn); }
+.by-person.is-passed .person, .by-person.is-stopped .person, .by-person.is-held .person { fill: var(--color-text); }
+
+.is-stopped .leaf, .is-held .leaf { display: none; }
+.is-stopped .panel, .is-held .panel { fill: var(--door); }
+.is-stopped .lock, .is-held .lock { display: inline; }
+.door.is-stopped .note { fill: var(--color-accent); color: var(--color-accent); font-weight: 600; }
+.door.is-warned .note, .door.is-held .note { fill: var(--warn); color: var(--warn); font-weight: 600; }
+
+.pull { fill: none; stroke: white; stroke-linecap: round; }
+.rope { stroke: var(--thread); }
+.rope-twist { stroke: var(--thread-dark); stroke-dasharray: 1.6 5.4; stroke-linecap: butt; opacity: 0.55; }
+.ball-body { fill: var(--thread); }
+.ball-strands { fill: none; stroke: var(--thread-dark); stroke-width: 1.6; stroke-linecap: round; opacity: 0.75; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .plays .pull { stroke-dasharray: 1 1.2; animation: pull var(--pull) cubic-bezier(0.4, 0.1, 0.5, 1) both; }
+  .plays .ball { animation: wind 420ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--at) - 80ms) both; }
+  .plays .door .frame, .plays .door .leaf { animation: reach 260ms ease-out var(--at) backwards; }
+  .plays .door .panel, .plays .door .lock { animation: shut 320ms cubic-bezier(0.16, 1, 0.3, 1) var(--at) backwards; }
+}
+@keyframes pull { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+@keyframes wind { from { scale: 0; rotate: -200deg; } }
+@keyframes reach { from { stroke: var(--unreached); } }
+@keyframes shut { from { opacity: 0; } }

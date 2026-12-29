@@ -1,8 +1,17 @@
-import { ArrowUpRight, Check, Minus, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Minus, Plus } from "lucide-react";
 import Evidence from "@/components/Evidence";
 import { facts, fit, path, person, proofs, publicWork, references } from "@/lib/data";
 
 const columns = "lg:grid-cols-[1.15fr_1.15fr_1.1fr_28px]";
+
+/** Other sites open in a new tab and point out; our own pages open here and point on. */
+const isOutside = (href: string) => href.startsWith("https://");
+const newTab = (href: string) => (isOutside(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
+
+function LinkArrow({ href, className }: { href: string; className: string }) {
+  const Arrow = isOutside(href) ? ArrowUpRight : ArrowRight;
+  return <Arrow aria-hidden className={className} />;
+}
 
 function Column({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
   return (
@@ -48,7 +57,7 @@ export default function Dashboard() {
           <div className="border-b border-border">
             {proofs.map((p) => (
               <details key={p.problem} name="proof" className="group border-t border-border">
-                <summary className={`row relative grid cursor-pointer list-none gap-x-6 gap-y-1 py-3 pr-10 text-sm leading-snug lg:items-center lg:py-2.5 lg:pr-0 ${columns}`}>
+                <summary className={`row relative grid cursor-pointer list-none gap-x-6 gap-y-1 py-3 pr-10 text-sm leading-snug lg:items-center lg:py-2 lg:pr-0 ${columns}`}>
                   <span className="font-semibold text-text max-lg:text-[15px]">{p.problem}</span>
                   <span className="text-text-muted"><Label>Built</Label>{p.built}</span>
                   <span className="font-medium text-text"><Label>Changed</Label>{p.result}</span>
@@ -63,9 +72,9 @@ export default function Dashboard() {
                     <div>
                       <p><strong className="block font-semibold text-text">Tools</strong>{p.tools}</p>
                       {p.link ? (
-                        <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="link mt-1.5 flex w-fit items-center gap-1">
+                        <a href={p.link.href} {...newTab(p.link.href)} className="link mt-1.5 flex w-fit items-center gap-1">
                           {p.link.label}
-                          <ArrowUpRight aria-hidden className="size-4" />
+                          <LinkArrow href={p.link.href} className="size-4" />
                         </a>
                       ) : (
                         <p className="mt-1.5">I’ll walk you through it on a call.</p>
@@ -118,7 +127,7 @@ export default function Dashboard() {
           <Column title="Who can vouch for me" className="md:max-xl:col-span-2 md:max-xl:border-t md:max-xl:pt-6 xl:pl-7">
             <div className="mt-3 md:max-xl:grid md:max-xl:grid-cols-2 md:max-xl:gap-7">
               <div>
-                <ul className="space-y-2.5 text-sm leading-snug">
+                <ul className="space-y-1.5 text-sm leading-snug">
                   {references.map((r) => (
                     <li key={r.name} className="flex items-center gap-3">
                       <span aria-hidden className="initials">{r.name.split(" ").map((w) => w[0]).join("")}</span>
@@ -129,16 +138,16 @@ export default function Dashboard() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-2.5 text-[13px] text-text-muted">Contact details on request.</p>
+                <p className="mt-2 text-[13px] text-text-muted">Contact details on request.</p>
               </div>
               <div>
-                <h3 className="mt-4 md:max-xl:mt-0 text-sm font-semibold text-text">Try something I made</h3>
-                <ul className="mt-1 text-sm">
+                <h3 className="mt-3 md:max-xl:mt-0 text-sm font-semibold text-text">Try something I made</h3>
+                <ul className="mt-0.5 text-sm">
                   {publicWork.map((w) => (
-                    <li key={w.name} className="relative flex min-h-8 items-center gap-1.5 max-lg:min-h-10">
-                      <a href={w.href} target="_blank" rel="noopener noreferrer" className="peer font-medium text-accent after:absolute after:inset-0 hover:text-accent-hover">{w.name}</a>
+                    <li key={w.name} className="relative flex min-h-7 items-center gap-1.5 max-lg:min-h-10">
+                      <a href={w.href} {...newTab(w.href)} className="peer font-medium text-accent after:absolute after:inset-0 hover:text-accent-hover">{w.name}</a>
                       <span className="text-text-muted">{w.what}</span>
-                      <ArrowUpRight aria-hidden className="ml-auto size-4 text-text-muted transition-colors peer-hover:text-accent" />
+                      <LinkArrow href={w.href} className="ml-auto size-4 text-text-muted transition-colors peer-hover:text-accent" />
                     </li>
                   ))}
                 </ul>
