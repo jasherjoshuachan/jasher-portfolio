@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { person } from "../src/lib/data";
 
@@ -25,4 +27,16 @@ test("the page shows no phone number or home address", async ({ page }) => {
 
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   expect(await page.content()).not.toMatch(/\+63|Bacolod|telephone/);
+});
+
+// The copies with a phone number are the ones Jasher sends himself. A PDF writes its tel: link uncompressed.
+test("the public resume files carry no phone number", () => {
+  for (const pdf of ["public/jasher-cv.pdf", "public/jasher-cv-ats.pdf"]) {
+    const raw = readFileSync(pdf, "latin1");
+    expect(raw).toContain("mailto:");
+    expect(raw).not.toContain("tel:");
+  }
+  const word = execFileSync("unzip", ["-p", `public${person.resume.word}`, "word/document.xml"], { encoding: "utf8" });
+  expect(word).toContain(person.email);
+  expect(word).not.toMatch(/\+\d{2}/);
 });

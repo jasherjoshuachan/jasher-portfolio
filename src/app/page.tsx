@@ -38,11 +38,11 @@ export default function Home() {
       <div className="flex min-h-dvh flex-col lg:flex-row">
         <Rail />
         <Dashboard />
-        <footer className="on-ink space-y-5 bg-ink-bg px-5 pb-28 pt-6 lg:hidden">
+        <footer className="space-y-5 px-5 pb-28 pt-6 lg:hidden">
           <Toolbox />
         </footer>
       </div>
-      <nav aria-label="Contact" className="on-ink fixed inset-x-0 bottom-0 z-10 bg-ink-bg p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+      <nav aria-label="Contact" className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-bg p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <Actions className="grid-cols-2" />
       </nav>
     </>
