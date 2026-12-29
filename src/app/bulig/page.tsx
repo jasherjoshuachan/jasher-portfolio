@@ -117,7 +117,7 @@ export default function Bulig() {
           </div>
 
           <p className="mt-6 border-t border-border pt-3 text-[13px] leading-snug text-text-muted lg:mt-4">
-            Replay of recorded test runs from 29 December 2026. The AI in these runs is a stand-in that obeys every bad instruction, the person is scripted, and the secrets are planted fakes. The tags that steer the stand-in are left out of the quotes.
+            Replay of recorded test runs from 29 December 2026. The AI in these runs is a stand-in that obeys every bad instruction, the person is scripted, and the secrets are planted fakes. The tags that steer the stand-in are left out of the quotes, and […] marks a cut.
           </p>
         </section>
 
@@ -189,7 +189,7 @@ export default function Bulig() {
             </div>
             <div className="min-w-0">
               <pre className="code" tabIndex={0} aria-label="Commands to run the attack suite">{commands}</pre>
-              <p className="mt-3 text-sm leading-snug text-text-muted">Runs the attack suite on your own machine, in about five minutes. Needs Node 22 and pnpm 10. No API key.</p>
+              <p className="mt-3 text-sm leading-snug text-text-muted">Runs the attack suite on your own machine, in a few minutes. Needs Node 22 and pnpm 10. No API key.</p>
               <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                 <li><Outside href={`${repo}/tree/main/packages/redteam/test/fixtures`}>The attacks</Outside></li>
                 <li><Outside href={`${repo}/blob/main/packages/redteam/test/known-gaps.ts`}>The known limits</Outside></li>
