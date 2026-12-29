@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 
   title: "Jasher Joshua Chan | Director of AI · Agents & Automation",
   description:
-    "Director of AI building agents and workflow automation that do real work inside businesses, with human approval and checks built in. Open to remote roles and consulting.",
+    "Director of AI. I lead AI and automation for small and mid-size teams: I build it, train the people who use it, and check that it keeps working.",
 
   keywords: [
     "Director of AI", "AI Automation Engineer", "Workflow Automation", "n8n", "Claude AI", "Agent Systems",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Jasher Joshua Chan | Director of AI · Agents & Automation",
     description:
-      "I build AI systems that do real work inside businesses, and keep them honest once they're live. Open to work and consulting.",
+      "I lead AI and automation for small and mid-size teams. I build it, train people, and check that it keeps working.",
     url: "https://jasherchan.truehubsolutions.com",
     siteName: "Jasher Joshua A. Chan",
     images: [
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Jasher Joshua Chan | Director of AI · Agents & Automation",
     description:
-      "I build AI systems that do real work inside businesses, and keep them honest once they're live. Open to work and consulting.",
+      "I lead AI and automation for small and mid-size teams. I build it, train people, and check that it keeps working.",
     images: ["/og-image.png"],
   },
 };
