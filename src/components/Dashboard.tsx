@@ -1,4 +1,5 @@
 import { ArrowUpRight, Check, Minus, Plus } from "lucide-react";
+import Evidence from "@/components/Evidence";
 import { facts, fit, path, person, proofs, publicWork, references } from "@/lib/data";
 
 const columns = "lg:grid-cols-[1.15fr_1.15fr_1.1fr_28px]";
@@ -55,20 +56,23 @@ export default function Dashboard() {
                     <Plus className="size-4" />
                   </span>
                 </summary>
-                <div className={`grid gap-x-6 gap-y-3 pb-5 pt-1 text-sm leading-relaxed text-text-muted ${columns}`}>
-                  <p><strong className="block font-semibold text-text">How I did it</strong>{p.how}</p>
-                  <p><strong className="block font-semibold text-text">How I checked it</strong>{p.checked}</p>
-                  <div>
-                    <p><strong className="block font-semibold text-text">Tools</strong>{p.tools}</p>
-                    {p.link ? (
-                      <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="link mt-1.5 flex w-fit items-center gap-1">
-                        {p.link.label}
-                        <ArrowUpRight aria-hidden className="size-4" />
-                      </a>
-                    ) : (
-                      <p className="mt-1.5">I’ll walk you through it on a call.</p>
-                    )}
+                <div className={`grid gap-6 pb-6 pt-1 text-sm leading-relaxed text-text-muted ${columns}`}>
+                  <div className={`grid content-start gap-3 ${p.evidence ? "" : "lg:contents"}`}>
+                    <p><strong className="block font-semibold text-text">How I did it</strong>{p.how}</p>
+                    <p><strong className="block font-semibold text-text">How I checked it</strong>{p.checked}</p>
+                    <div>
+                      <p><strong className="block font-semibold text-text">Tools</strong>{p.tools}</p>
+                      {p.link ? (
+                        <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="link mt-1.5 flex w-fit items-center gap-1">
+                          {p.link.label}
+                          <ArrowUpRight aria-hidden className="size-4" />
+                        </a>
+                      ) : (
+                        <p className="mt-1.5">I’ll walk you through it on a call.</p>
+                      )}
+                    </div>
                   </div>
+                  {p.evidence && <Evidence kind={p.evidence} />}
                 </div>
               </details>
             ))}
