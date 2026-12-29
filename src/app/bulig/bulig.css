@@ -1,0 +1,125 @@
+.panel-of { display: none; }
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.pick {
+  position: relative;
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  padding: 7px 12px;
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  transition: background-color 150ms;
+}
+.pick:hover { background: color-mix(in oklab, var(--color-bg) 55%, white); }
+.pick:has(:checked) { background: var(--color-bg); font-weight: 600; }
+.pick:has(:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.pick input {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  appearance: none;
+  border: 2px solid #7f8796;
+  border-radius: 50%;
+  outline: none;
+}
+/* The picked attack is a ball of the same red yarn. */
+.pick input:checked { border-color: var(--thread); background: var(--thread); }
+.pick-note { display: block; color: var(--warn); font-size: 13px; font-weight: 500; }
+
+.replay {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 0 12px;
+  color: var(--color-accent);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.replay:hover { color: var(--color-accent-hover); }
+@media (prefers-reduced-motion: reduce) { .replay { display: none; } }
+@media (scripting: none) { .replay { display: none; } }
+
+.mono, .record, .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.record {
+  margin-top: 8px;
+  border-radius: 8px;
+  background: var(--color-bg);
+  padding: 8px 12px;
+  color: var(--color-text);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.record li + li { margin-top: 4px; }
+.record-warn { background: var(--warn-tint); }
+
+.code {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--color-bg);
+  padding: 20px;
+  color: var(--color-text);
+  font-size: clamp(12.5px, 1vw + 9px, 14px);
+  line-height: 1.55;
+}
+
+/* Bricks sit on the core: two studs each, no gaps, one plate under them all. */
+.bricks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 3px; margin-top: 34px; }
+.brick {
+  position: relative;
+  border: 1px solid #aab4c8;
+  border-radius: 4px;
+  background: var(--color-surface);
+  padding: 9px 12px 10px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.brick::before, .brick::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 14px;
+  width: 26px;
+  height: 7px;
+  border: 1px solid #aab4c8;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--color-surface);
+}
+.brick::after { left: 54px; }
+.brick-shown, .brick-shown::before, .brick-shown::after { border-color: var(--color-accent); background: var(--color-accent); }
+.brick-shown span { color: white; }
+.baseplate {
+  margin-top: 3px;
+  border-radius: 4px;
+  background: var(--color-text);
+  padding: 14px;
+  color: #d6dae3;
+  font-size: 14px;
+}
+.baseplate strong { margin-right: 10px; color: white; }
+@media (min-width: 40rem) { .bricks { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 64rem) { .bricks { grid-template-columns: repeat(4, 1fr); } }
+
+.dark-band { background: var(--color-text); color: #e6e8ee; }
+.dark-band .section-title { color: white; }
+.dark-band ::selection { background: white; color: var(--color-text); }
+
+@media print { .replay { display: none; } }
