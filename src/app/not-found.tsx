@@ -3,6 +3,12 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Page not found",
+  // null clears what layout.tsx sets for the home page; a missing key would inherit it. Next adds the
+  // noindex tag to this page itself, so setting robots here would only send a second one.
+  robots: null,
+  alternates: null,
+  openGraph: null,
+  twitter: null,
 };
 
 export default function NotFound() {
